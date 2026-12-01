@@ -567,12 +567,14 @@
   }
 
   /* ── Vervolgstappen: drie kaarten met een knop ── */
-  .vervolg-blok { display: flex; flex-direction: column; gap: 12px; }
+  .vervolg-blok { display: none; flex-direction: column; gap: 12px; }
+  /* Vervolgstappen pas tonen bij een feedbackvoorstel (zelfde ouder als #resultaat) */
+  .resultaat.zichtbaar ~ .vervolg-blok { display: flex; }
   .vervolg-kop { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--donker); margin-bottom: 2px; }
   .vervolg-kaart { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
   .vervolg-vraag { font-size: 15px; font-weight: 700; color: var(--donker); line-height: 1.4; margin-bottom: 4px; }
   .vervolg-zin { font-size: 14px; color: var(--text); line-height: 1.6; }
-  .vervolg-knop { flex-shrink: 0; display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #003A40; background: transparent; border: 1.5px solid #003A40; border-radius: 6px; padding: 9px 18px; text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
+  .vervolg-knop { flex-shrink: 0; display: inline-block; width: 240px; text-align: center; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #003A40; background: transparent; border: 1.5px solid #003A40; border-radius: 6px; padding: 9px 18px; text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
   .vervolg-knop:hover { background: #003A40; color: #FFFFFF; }
   .footer-disclaimer { font-size: 11px; color: var(--muted); line-height: 1.8; text-align: center; margin-top: 24px; }
   @media (max-width: 600px) {
