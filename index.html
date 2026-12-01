@@ -565,6 +565,19 @@
   @media (max-width: 480px) {
     .chip { font-size: 12px; padding: 6px 13px; }
   }
+
+  /* ── Vervolgstappen: drie kaarten met een knop ── */
+  .vervolg-blok { display: flex; flex-direction: column; gap: 12px; }
+  .vervolg-kop { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--donker); margin-bottom: 2px; }
+  .vervolg-kaart { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .vervolg-vraag { font-size: 15px; font-weight: 700; color: var(--donker); line-height: 1.4; margin-bottom: 4px; }
+  .vervolg-zin { font-size: 14px; color: var(--text); line-height: 1.6; }
+  .vervolg-knop { flex-shrink: 0; display: inline-block; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 700; color: #003A40; background: transparent; border: 1.5px solid #003A40; border-radius: 6px; padding: 9px 18px; text-decoration: none; white-space: nowrap; transition: background 0.15s ease, color 0.15s ease; }
+  .vervolg-knop:hover { background: #003A40; color: #FFFFFF; }
+  .footer-disclaimer { font-size: 11px; color: var(--muted); line-height: 1.8; text-align: center; margin-top: 24px; }
+  @media (max-width: 600px) {
+    .vervolg-kaart { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
 </style>
 </head>
 <body>
@@ -572,28 +585,28 @@
 <!-- NAVIGATIE -->
 <header>
   <nav class="nav">
-    <a href="https://www.pacesynergy.nl" class="nav-logo" aria-label="Pace Synergy — naar de homepage">
+    <a href="https://www.pacesynergy.nl" class="nav-logo" id="navLogo" aria-label="Pace Synergy — naar de homepage">
       <img src="https://static.wixstatic.com/media/39909a_8774a13abcfa4265b0371ebd9e81d692~mv2.png/v1/fill/w_494,h_192,al_c,q_90,enc_avif,quality_auto/pace-header-merkvlak.png" alt="Pace Synergy" width="247" height="96">
     </a>
     <ul class="nav-links">
-      <li><a href="https://www.pacesynergy.nl/teamontwikkeling">Teamontwikkeling</a></li>
-      <li><a href="https://www.pacesynergy.nl/teamscan">Teamscan</a></li>
-      <li><a href="https://www.pacesynergy.nl/over-pace">Over Pace</a></li>
-      <li><a href="https://www.pacesynergy.nl/inzichten">Inzichten</a></li>
-      <li><a href="https://www.pacesynergy.nl/gratis-tools" class="actief">Gratis tools</a></li>
-      <li><a href="https://calendly.com/pace-synergy/kennismaking" class="nav-cta" target="_blank" rel="noopener">Plan een kennismaking</a></li>
+      <li><a data-nav="0" href="https://www.pacesynergy.nl/teamontwikkeling">Teamontwikkeling</a></li>
+      <li><a data-nav="1" href="https://www.pacesynergy.nl/teamscan">Teamscan</a></li>
+      <li><a data-nav="2" href="https://www.pacesynergy.nl/over-pace">Over Pace</a></li>
+      <li><a data-nav="3" href="https://www.pacesynergy.nl/inzichten">Inzichten</a></li>
+      <li><a data-nav="4" href="https://www.pacesynergy.nl/gratis-tools" class="actief">Gratis tools</a></li>
+      <li><a href="https://calendly.com/pace-synergy/kennismaking" class="nav-cta" data-nav="cta" target="_blank" rel="noopener">Plan een kennismaking</a></li>
     </ul>
     <button class="nav-toggle" onclick="document.querySelector('.nav-mobiel').classList.toggle('open')" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
   <nav class="nav-mobiel">
-    <a href="https://www.pacesynergy.nl/teamontwikkeling">Teamontwikkeling</a>
-    <a href="https://www.pacesynergy.nl/teamscan">Teamscan</a>
-    <a href="https://www.pacesynergy.nl/over-pace">Over Pace</a>
-    <a href="https://www.pacesynergy.nl/inzichten">Inzichten</a>
-    <a href="https://www.pacesynergy.nl/gratis-tools" class="actief">Gratis tools</a>
-    <a href="https://calendly.com/pace-synergy/kennismaking" class="nav-cta-mobiel" target="_blank" rel="noopener">Plan een kennismaking</a>
+    <a data-nav="0" href="https://www.pacesynergy.nl/teamontwikkeling">Teamontwikkeling</a>
+    <a data-nav="1" href="https://www.pacesynergy.nl/teamscan">Teamscan</a>
+    <a data-nav="2" href="https://www.pacesynergy.nl/over-pace">Over Pace</a>
+    <a data-nav="3" href="https://www.pacesynergy.nl/inzichten">Inzichten</a>
+    <a data-nav="4" href="https://www.pacesynergy.nl/gratis-tools" class="actief">Gratis tools</a>
+    <a href="https://calendly.com/pace-synergy/kennismaking" class="nav-cta-mobiel" data-nav="cta" target="_blank" rel="noopener">Plan een kennismaking</a>
   </nav>
 </header>
 
@@ -719,13 +732,14 @@
   <hr class="divider">
 
   <!-- Gerichte vervolgstappen (F14); tekst per taal in teksten[taal].vervolg, gezet door setTaal -->
-  <div id="vervolgBlok" style="font-size:13px; color:var(--muted); line-height:1.8; text-align:center;">
-    <p style="margin-bottom:10px;"><strong>Wil je dit gesprek samen voorbereiden?</strong> In coaching werk je aan wat je wilt zeggen, hoe je het brengt en hoe je reageert als het gesprek anders loopt dan je verwacht. <a href="https://www.pacesynergy.nl/training-coaching" style="color:var(--warm);">Over coaching →</a></p>
-    <p style="margin-bottom:10px;"><strong>Komt dit in je team steeds terug?</strong> Dan helpt begeleiding in de teamgesprekken zelf. <a href="https://www.pacesynergy.nl/teamontwikkeling" style="color:var(--warm);">Over teamontwikkeling →</a></p>
-    <p><strong>Zit de werkrelatie vast?</strong> Dan kan mediation passen. <a href="https://www.pacesynergy.nl/mediation" style="color:var(--warm);">Over mediation →</a></p>
+  <div id="vervolgBlok" class="vervolg-blok">
+    <p class="vervolg-kop">Kijk wat verder helpt</p>
+    <div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Wil je dit gesprek samen voorbereiden?</p><p class="vervolg-zin">In coaching werk je aan wat je wilt zeggen, hoe je het brengt en hoe je reageert als het gesprek anders loopt dan je verwacht.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/training-coaching">Bekijk training &amp; coaching</a></div>
+    <div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Komt dit in je team steeds terug?</p><p class="vervolg-zin">Dan helpt begeleiding in de teamgesprekken zelf.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/teamontwikkeling">Bekijk teamontwikkeling</a></div>
+    <div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Zit de werkrelatie vast?</p><p class="vervolg-zin">Dan kan mediation passen.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/mediation">Bekijk mediation</a></div>
   </div>
 
-  <p id="footerDisclaimer" style="font-size:11px; color:var(--muted); line-height:1.8; text-align:center; margin-top:16px;">
+  <p id="footerDisclaimer" class="footer-disclaimer">
     Aan het gegenereerde feedbackvoorstel kunnen geen rechten worden ontleend.<br>
     © Pace Synergy — Alle rechten voorbehouden.
   </p>
@@ -916,6 +930,17 @@ document.addEventListener('DOMContentLoaded', function() {
     if (btnNL) btnNL.classList.toggle('actief', taal === 'nl');
     if (btnEN) btnEN.classList.toggle('actief', taal === 'en');
 
+    // Bovenbalk: menuteksten en links (gewoon menu en .nav-mobiel)
+    var navLogo = document.getElementById('navLogo');
+    if (navLogo) navLogo.href = t.navHome;
+    document.querySelectorAll('[data-nav]').forEach(function(a) {
+      var sleutel = a.getAttribute('data-nav');
+      if (sleutel === 'cta') { a.textContent = t.navCta; return; }
+      var item = t.navItems[Number(sleutel)];
+      a.textContent = item[0];
+      a.href = item[1];
+    });
+
     // Contact link
     var contactLink = document.getElementById('contactLink');
     if (contactLink) contactLink.textContent = t.contact;
@@ -1059,10 +1084,20 @@ var teksten = {
     resultTitle: 'Hier is je feedbackvoorstel.',
     resultSub: 'Pace Synergy',
     resetBtn: '↩ Nieuwe situatie',
+    navHome: 'https://www.pacesynergy.nl',
+    navItems: [
+      ['Teamontwikkeling', 'https://www.pacesynergy.nl/teamontwikkeling'],
+      ['Teamscan', 'https://www.pacesynergy.nl/teamscan'],
+      ['Over Pace', 'https://www.pacesynergy.nl/over-pace'],
+      ['Inzichten', 'https://www.pacesynergy.nl/inzichten'],
+      ['Gratis tools', 'https://www.pacesynergy.nl/gratis-tools'],
+    ],
+    navCta: 'Plan een kennismaking',
     vervolg:
-      '<p style="margin-bottom:10px;"><strong>Wil je dit gesprek samen voorbereiden?</strong> In coaching werk je aan wat je wilt zeggen, hoe je het brengt en hoe je reageert als het gesprek anders loopt dan je verwacht. <a href="https://www.pacesynergy.nl/training-coaching" style="color:var(--warm);">Over coaching →</a></p>' +
-      '<p style="margin-bottom:10px;"><strong>Komt dit in je team steeds terug?</strong> Dan helpt begeleiding in de teamgesprekken zelf. <a href="https://www.pacesynergy.nl/teamontwikkeling" style="color:var(--warm);">Over teamontwikkeling →</a></p>' +
-      '<p><strong>Zit de werkrelatie vast?</strong> Dan kan mediation passen. <a href="https://www.pacesynergy.nl/mediation" style="color:var(--warm);">Over mediation →</a></p>',
+      '<p class="vervolg-kop">Kijk wat verder helpt</p>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Wil je dit gesprek samen voorbereiden?</p><p class="vervolg-zin">In coaching werk je aan wat je wilt zeggen, hoe je het brengt en hoe je reageert als het gesprek anders loopt dan je verwacht.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/training-coaching">Bekijk training &amp; coaching</a></div>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Komt dit in je team steeds terug?</p><p class="vervolg-zin">Dan helpt begeleiding in de teamgesprekken zelf.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/teamontwikkeling">Bekijk teamontwikkeling</a></div>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Zit de werkrelatie vast?</p><p class="vervolg-zin">Dan kan mediation passen.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/mediation">Bekijk mediation</a></div>',
     disclaimer: 'Aan het gegenereerde feedbackvoorstel kunnen geen rechten worden ontleend.',
     copyright: '© Pace Synergy — Alle rechten voorbehouden.',
     promptIntro: 'Ik wil feedback geven. Analyseer mijn situatie en geef mij advies.',
@@ -1095,10 +1130,20 @@ var teksten = {
     resultTitle: 'Here is your feedback proposal.',
     resultSub: 'Pace Synergy',
     resetBtn: '↩ New situation',
+    navHome: 'https://www.pacesynergy.nl/en',
+    navItems: [
+      ['Team development', 'https://www.pacesynergy.nl/en/teamontwikkeling'],
+      ['Team scan', 'https://www.pacesynergy.nl/en/teamscan'],
+      ['About Pace', 'https://www.pacesynergy.nl/en/over-pace'],
+      ['Insights', 'https://www.pacesynergy.nl/en/inzichten'],
+      ['Free tools', 'https://www.pacesynergy.nl/en/gratis-tools'],
+    ],
+    navCta: 'Book an intro call',
     vervolg:
-      '<p style="margin-bottom:10px;"><strong>Want to prepare this conversation together?</strong> In coaching you work on what you want to say, how you say it, and how you respond if the conversation goes differently than expected. <a href="https://www.pacesynergy.nl/en/training-coaching" style="color:var(--warm);">About coaching →</a></p>' +
-      '<p style="margin-bottom:10px;"><strong>Does this keep coming back in your team?</strong> Then guidance in the team conversations themselves can help. <a href="https://www.pacesynergy.nl/en/teamontwikkeling" style="color:var(--warm);">About team development →</a></p>' +
-      '<p><strong>Has a working relationship become stuck?</strong> Then mediation may fit. <a href="https://www.pacesynergy.nl/en/mediation" style="color:var(--warm);">About mediation →</a></p>',
+      '<p class="vervolg-kop">See what else could help</p>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Want to prepare this conversation together?</p><p class="vervolg-zin">In coaching you work on what you want to say, how you say it, and how you respond if the conversation goes differently than expected.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/en/training-coaching">View training &amp; coaching</a></div>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Does this keep coming back in your team?</p><p class="vervolg-zin">Then guidance in the team conversations themselves can help.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/en/teamontwikkeling">Explore team development</a></div>' +
+      '<div class="vervolg-kaart"><div class="vervolg-tekst"><p class="vervolg-vraag">Has a working relationship become stuck?</p><p class="vervolg-zin">Then mediation may fit.</p></div><a class="vervolg-knop" href="https://www.pacesynergy.nl/en/mediation">View mediation</a></div>',
     disclaimer: 'No rights can be derived from the generated feedback proposal.',
     copyright: '© Pace Synergy — All rights reserved.',
     promptIntro: 'I want to give feedback. Analyse my situation and give me advice.',
